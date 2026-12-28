@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .note{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="fcss">.copy+.copy{border-top:0;padding-top:0}.copy a{display:inline;padding:0;text-decoration:underline;text-underline-offset:2px}footer h3{margin:0 0 8px}@media(max-width:480px){.fgrid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 
@@ -97,7 +98,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .medal{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:1}
 .mala{position:absolute;inset:-9%;width:118%;height:118%;color:var(--gold);animation:turn 120s linear infinite}
 .disc{position:absolute;inset:0;border-radius:50%;padding:6px;background:conic-gradient(from 210deg,#8a5d12,#f3d58f,#b98326,#f6e2a8,#8a5d12);box-shadow:0 18px 40px -16px rgba(90,50,5,.7),0 0 0 6px var(--bg)}
-.disc img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;border-radius:50%;display:block}
+.disc img{width:100%;height:100%;object-fit:cover;object-position:53% 40%;border-radius:50%;display:block}
 .altar figcaption{position:absolute;left:calc(46% + 18px);right:0;bottom:6px;display:grid;gap:2px;font-size:14px;line-height:1.35;color:var(--soft)}
 .altar figcaption span:first-child{font:400 19px Marcellus,serif;color:var(--ink)}
 @keyframes turn{to{transform:rotate(360deg)}}
@@ -135,7 +136,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
    <div class="archin"><img src="kashi-dham.jpg" alt="The golden spire of the Kashi Vishwanath temple in Varanasi seen through a carved stone arch, with Baba's shringar darshan above" fetchpriority="high"></div>
    <div class="medal">
     <svg class="mala" viewBox="0 0 200 200" aria-hidden="true"><g id="beads"></g></svg>
-    <div class="disc"><img src="shivling.jpg" alt="Shivling of Baba Vishwanath after abhishek with turmeric and sindoor"></div>
+    <div class="disc"><img src="k-shiva.jpg" alt="Shivling of Baba Vishwanath at our temple, with a golden five-hooded naga and a flower garland"></div>
    </div>
    <span class="glow" aria-hidden="true"></span>
    <figcaption><span>Baba Vishwanath</span><span>Kashi Vishwanath Dham, Varanasi: the home of our tradition</span></figcaption>
@@ -176,7 +177,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 </div>
 <section class="gods" aria-label="Our deities">
  <div class="wrap"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px"><h3 style="margin:0">Our deities</h3><a href="deities.html" style="width:auto;color:var(--gold)">View all</a></div>
- <div class="row"><a href="deity-balaji.html"><i><img src="murti.jpg" alt="" loading="lazy"></i>Balaji</a><a href="deity-shiva.html"><i><img src="shivling.jpg" alt="" loading="lazy"></i>Shiva</a><a href="deity-ganesh.html"><i><img src="d-ganesh.jpg" alt="" loading="lazy"></i>Ganesh</a><a href="deity-hanuman.html"><i><img src="d-hanuman2.jpg" alt="" loading="lazy"></i>Hanuman</a><a href="deity-dakshinamurti.html"><i><span>द</span></i>Dakshinamurti</a><a href="deity-sai.html"><i><img src="d-sai.jpg" alt="" loading="lazy"></i>Sai Baba</a><a href="deity-nageshwara.html"><i><span>ना</span></i>Nageshwara</a><a href="deity-kartikeya.html"><i><span>का</span></i>Kartikeya</a><a href="deity-lalita.html"><i><img src="d-kanaka.jpg" alt="" loading="lazy"></i>Lalita Devi</a><a href="deity-navagraha.html"><i><span>नव</span></i>Navagraha</a></div></div>
+ <div class="row"><a href="deity-balaji.html"><i><img src="k-balaji.jpg" alt="" loading="lazy" style="object-position:50% 28%"></i>Balaji</a><a href="deity-shiva.html"><i><img src="k-shiva.jpg" alt="" loading="lazy" style="object-position:52% 42%"></i>Shiva</a><a href="deity-ganesh.html"><i><img src="k-ganesh.jpg" alt="" loading="lazy" style="object-position:50% 32%"></i>Ganesh</a><a href="deity-hanuman.html"><i><img src="k-hanuman.jpg" alt="" loading="lazy" style="object-position:50% 18%"></i>Hanuman</a><a href="deity-dakshinamurti.html"><i><span>द</span></i>Dakshinamurti</a><a href="deity-sai.html"><i><img src="k-sai2.jpg" alt="" loading="lazy" style="object-position:50% 22%"></i>Sai Baba</a><a href="deity-nageshwara.html"><i><span>ना</span></i>Nageshwara</a><a href="deity-kartikeya.html"><i><span>का</span></i>Kartikeya</a><a href="deity-lalita.html"><i><img src="k-lalita2.jpg" alt="" loading="lazy" style="object-position:50% 36%"></i>Lalita Devi</a><a href="deity-navagraha.html"><i><span>नव</span></i>Navagraha</a></div></div>
 </section>
 
 <section class="band alt" id="today">
@@ -371,7 +372,7 @@ textarea{min-height:84px}
    <div class="ok" id="g-ok" role="status"></div>
    <div class="zelle">
     <img src="zelle-qr.png" width="132" height="132" alt="Zelle QR code for donations and seva bookings to the temple">
-    <div><b>Online seva booking by Zelle</b><ol><li>Scan this QR code in your banking app. Zelle shows the recipient as <b>KASHI COMMUNITYOF</b>.</li><li>WhatsApp the payment screenshot to <a href="https://wa.me/13213105664">+1 321-310-5664</a> with your full name and gotram.</li><li>Pandit ji includes your family in the sankalpam.</li></ol></div>
+    <div><b>Online seva booking by Zelle</b><ol><li>Scan this QR code in your banking app. Zelle shows the recipient as <b>KASHI COMMUNITY</b>.</li><li>WhatsApp the payment screenshot to <a href="https://wa.me/13213105664">+1 321-310-5664</a> with your full name and gotram.</li><li>Pandit ji includes your family in the sankalpam.</li></ol></div>
    </div>
    <p class="note" style="margin:0">Kashi Vishwanath Community Center of Atlanta Inc. is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent permitted by law. Tax ID 42-4339563.</p>
   </form>
@@ -390,7 +391,7 @@ textarea{min-height:84px}
 </style>
 <section class="band alt" id="live">
  <div class="wrap lgrid">
-  <a class="screen" href="https://www.youtube.com/channel/UCyuourdYWz5IrDkTThv5w_A" aria-label="Open live darshan on YouTube"><img src="murti.jpg" alt="Sri Venkateswara (Balaji) during darshan"><span class="tag">Live</span><span class="play"></span></a>
+  <a class="screen" href="https://www.youtube.com/channel/UCyuourdYWz5IrDkTThv5w_A" aria-label="Open live darshan on YouTube"><img src="k-balaji.jpg" alt="Sri Venkateswara (Balaji) during darshan"><span class="tag">Live</span><span class="play"></span></a>
   <div>
    <span class="k">लाइव दर्शन</span>
    <h2>Live darshan</h2>
@@ -503,7 +504,7 @@ textarea{min-height:84px}
    <div><span class="k">मीडिया · Media</span><h2>From the temple on Instagram</h2></div>
    <a class="handle" href="https://www.instagram.com/kashivishwnathganeshtemple/" style="text-decoration:none"><img src="logo.png" alt=""><span><b>@kashivishwnathganeshtemple</b><span>Darshan photos, alankarams and festival updates</span></span></a>
   </div>
-  <div class="igrid" id="igfeed"><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="murti.jpg" alt="Sri Venkateswara in full alankaram" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-ganesh2.jpg" alt="Shri Ganesh in a blue silk dhoti" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-hanuman.jpg" alt="Hanuman with a vada mala" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-kanaka.jpg" alt="Sri Lalita Devi in a gold silk saree" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-sai.jpg" alt="Shri Sai Baba" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-ganesh.jpg" alt="Ganesh adorned with yellow flowers" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-devi2.jpg" alt="Deity adorned with a lime garland beside a golden trident" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-hanuman2.jpg" alt="Hanuman with a jasmine garland" loading="lazy"></a></div>
+  <div class="igrid" id="igfeed"><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="k-shiva.jpg" alt="Shivling with a golden naga and Nandi" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="k-ganesh.jpg" alt="Shri Ganesh in a red silk dhoti and flower garlands" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="k-balaji.jpg" alt="Sri Venkateswara in a golden arch" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="k-lalita2.jpg" alt="Sri Lalita Devi in a silk saree" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="k-hanuman.jpg" alt="Shri Hanuman with his mace and jasmine garland" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="k-sai2.jpg" alt="Shri Sai Baba in saffron robes on a golden throne" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-devi2.jpg" alt="Deity adorned with a lime garland beside a golden trident" loading="lazy"></a><a href="https://www.instagram.com/kashivishwnathganeshtemple/" class="tile"><img src="d-ganesh2.jpg" alt="Shri Ganesh in a blue silk dhoti" loading="lazy"></a></div>
   <div class="social"><a class="btn" href="https://www.instagram.com/kashivishwnathganeshtemple/">Follow on Instagram</a><a class="btn o" href="https://www.youtube.com/channel/UCyuourdYWz5IrDkTThv5w_A">YouTube channel</a><a class="btn o" href="https://www.facebook.com/Ganeshtempleofatlanta">Facebook</a></div>
   <p class="note" style="margin-top:12px" id="ignote">Photos from the temple. New Instagram posts appear here automatically once the Instagram connection is switched on.</p>
  </div>
