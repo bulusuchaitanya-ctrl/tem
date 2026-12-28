@@ -59,3 +59,4 @@
 .navfig figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--soft)}
 .kt.nt td{white-space:normal;color:inherit}
 .kt.nt td:last-child{white-space:nowrap}
+.monp{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;align-items:start}.monp img{width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}@media(max-width:600px){.monp{grid-template-columns:1fr}.monp img{max-width:260px}}

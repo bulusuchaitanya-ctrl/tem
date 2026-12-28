@@ -46,17 +46,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .theme button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:600 14px Mukta;cursor:pointer}
 .theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
+.nav{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
 .brand img{width:46px;height:46px}
 .brand b{font:400 17px/1.15 Marcellus,serif;letter-spacing:.06em;display:block}
 .brand small{font-size:13px;color:var(--soft)}
 .menu{display:flex;gap:2px;align-items:center}
-.menu a{white-space:nowrap;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:16px;color:var(--soft)}
+.menu a{white-space:nowrap;text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:500;font-size:16px;color:var(--soft)}
 .menu a:hover{color:var(--ink)}
 .menu .btn{margin-inline-start:8px;min-height:42px;color:#fff}
 #mt{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:600 16px Mukta}
-@media(max-width:1240px){#mt{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.menu.open{display:flex}.menu .btn{margin:6px 0 0}.brand small{display:none}}
+@media(max-width:1320px){#mt{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.menu.open{display:flex}.menu .btn{margin:6px 0 0}.brand small{display:none}}
 </style>
 <div class="top"><div class="wrap"><div class="in">
  <span class="clock" id="clock">Atlanta time</span>
@@ -71,15 +71,15 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <a class="brand" href="index.html#top"><img src="logo.png" width="46" height="46" alt="Shri Kashi Vishwanath Ganesh Temple logo"><span><b>SHRI KASHI VISHWANATH GANESH TEMPLE</b><small>of Atlanta · श्री काशी विश्वनाथ गणेश मंदिर</small></span></a>
   <button id="mt" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="menu" id="menu">
-   <a href="index.html#today">Darshan</a><a href="deities.html" aria-current="page" style="color:var(--ink)">Deities</a><a href="events.html">Events</a><a href="index.html#live">Live</a><a href="index.html#media">Media</a><a href="devotional.html">Panchang</a><a href="index.html#visit">Visit</a><a href="index.html#about">About</a>
-   <a class="btn g" href="index.html#give">Donate</a>
+   <a href="index.html#today">Darshan</a><a href="deities.html" aria-current="page" style="color:var(--ink)">Deities</a><a href="events.html">Events</a><a href="index.html#live">Live</a><a href="index.html#media">Media</a><a href="devotional.html">Panchang</a><a href="index.html#visit">Visit</a><a href="index.html#about">About</a><a href="pillar.html" class="pil" style="color:var(--gold);font-weight:600" title="Give monthly">Pillar of Support</a>
+   <a class="btn g" href="index.html#give" title="Give once">Donate</a>
   </div>
  </nav>
 </header>
 <section class="dhero" id="top"><div class="wrap"><div>
  <div class="crumb"><a href="deities.html">Our deities</a> · Baba Vishwanath</div>
  <h1>Baba Vishwanath (Shiva)</h1><p class="dv">बाबा विश्वनाथ</p><p class="lead">Shiva as Vishwanath, Lord of the Universe, who dwells in Kashi and grants liberation. Our temple follows the worship of Kashi, where devotees themselves offer jal to Baba.</p>
- <div class="facts2"><div><small>Also known as</small><b>Vishweshwara, Mahadev, Bholenath</b></div><div><small>Consort</small><b>Mata Parvati (Annapurna in Kashi)</b></div><div><small>Sacred day</small><b>Monday</b></div><div><small>Main festivals</small><b>Maha Shivaratri, Shravan, Dev Deepawali</b></div><div><small>Weekly pooja here</small><b>Monday 7:00 PM, Shiva Abhishekam</b></div></div></div><figure class="hpic"><img src="shivling.jpg" alt="Shivling with fresh abhishek"></figure></div></section>
+ <div class="facts2"><div><small>Also known as</small><b>Vishweshwara, Mahadev, Bholenath</b></div><div><small>Consort</small><b>Mata Parvati (Annapurna in Kashi)</b></div><div><small>Sacred day</small><b>Monday</b></div><div><small>Main festivals</small><b>Maha Shivaratri, Shravan, Dev Deepawali</b></div><div><small>Weekly pooja here</small><b>Monday 7:00 PM, Somvar Shiva Abhishekam</b></div></div></div><figure class="hpic"><img src="shivling.jpg" alt="Shivling with fresh abhishek"></figure></div></section>
 <nav class="toc" aria-label="On this page"><a href="#kashi">Kashi Vishwanath in Varanasi</a><a href="#aartis">The five aartis of Kashi</a><a href="#rudra">Forms of Rudrabhishek</a><a href="#stories">Why Kashi is so sacred</a><a href="#linga">The Shivling: a mandala of the universe</a><a href="#jyotirlingas">The twelve Jyotirlingas</a><a href="#festivals">Festivals of Kashi</a><a href="#mantras">Mantras</a><a href="#pujas">Pujas at our temple</a></nav>
 <section class="band alt" id="kashi"><div class="wrap"><h2>Kashi Vishwanath in Varanasi</h2><div class="prose"><p>The Kashi Vishwanath temple stands on the western bank of the Ganga in Varanasi, a city often called one of the oldest living cities in the world, and also known as Kashi and Banaras. It is one of the twelve Jyotirlingas, the most sacred shrines of Shiva, and the presiding deity is Vishwanath or Vishweshwara, Ruler of the Universe.</p><p>The temple is praised in the Puranas and has been central to Shaiva worship for many centuries. It was destroyed and rebuilt several times in its history. The present temple was built in 1780 by Maharani Ahilyabai Holkar of Indore, and its spire was later covered in gold given by Maharaja Ranjit Singh. Since 1983 the temple has been managed by the government of Uttar Pradesh, and the Kashi Vishwanath Dham corridor, linking the temple to the Ganga, opened in 2021.</p><p>By tradition, on Maha Shivaratri the Kashi Naresh, the hereditary king of Kashi, performs the first worship in the sanctum before others enter.</p></div></div></section>
 <section class="band" id="aartis"><div class="wrap"><h2>The five aartis of Kashi</h2><div class="prose"><p>In Varanasi, Baba Vishwanath is worshipped through five aartis that follow the course of a day, from waking at dawn to rest at night. Our evening and night aartis in Atlanta follow the same order.</p><div class="tw"><table class="kt"><thead><tr><th>Aarti</th><th>In Varanasi</th><th>What happens</th><th>At our temple</th></tr></thead><tbody><tr><td><b>Mangala</b></td><td>3:00 to 4:00 AM</td><td>The first aarti, in Brahma muhurta: Baba is woken, bathed and worshipped before the doors open.</td><td>9:00 AM, as the temple opens</td></tr><tr><td><b>Bhog</b></td><td>11:15 AM to 12:20 PM</td><td>The midday meal: priests offer bhog prasad to Baba.</td><td>12:00 PM</td></tr><tr><td><b>Saptarishi (Sandhya)</b></td><td>7:00 to 8:15 PM</td><td>The evening aarti. By tradition the seven great sages, the Saptarishis, come to worship Baba at dusk, so it is performed by a group of priests together, chanting as they offer flowers and lamps.</td><td>6:30 PM Sandhya aarti</td></tr><tr><td><b>Shringar</b></td><td>9:00 to 10:15 PM</td><td>Baba is adorned with sandal, flowers and ornaments and offered the night meal.</td><td>With Shayan aarti</td></tr><tr><td><b>Shayan</b></td><td>10:30 to 11:00 PM</td><td>The last aarti, when Baba is put to rest for the night and the temple closes.</td><td>8:45 PM</td></tr></tbody></table></div><p class="note">Varanasi times are those published by the Shri Kashi Vishwanath Temple Trust and can change on festival days. Atlanta times are to be confirmed by Pandit ji.</p></div></div></section>
@@ -114,7 +114,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <div class="fgrid">
    <div><div class="fb"><img src="logo.png" alt=""><b style="color:var(--ink);font:400 16px Marcellus,serif;letter-spacing:.05em">SHRI KASHI VISHWANATH GANESH TEMPLE OF ATLANTA</b></div><p style="margin:0">5725 State Bridge Rd, Suite 101<br>Johns Creek, GA 30022<br>(470) 297-8118 · (321) 310-5664</p></div>
    <div><h3>Temple</h3><a href="deities.html">Our deities</a><a href="index.html#today">Aarti schedule</a><a href="events.html">Events and festivals</a><a href="index.html#services">Pujas</a><a href="index.html#live">Live darshan</a></div>
-   <div><h3>Get involved</h3><a href="index.html#give">Donate</a><a href="index.html#visit">Volunteer</a><a href="index.html#about">About</a><a href="index.html#priest">Head Priest</a></div>
+   <div><h3>Get involved</h3><a href="index.html#give">Donate once</a><a href="pillar.html">Pillar of Support (monthly)</a><a href="index.html#visit">Volunteer</a><a href="index.html#about">About</a><a href="index.html#priest">Head Priest</a></div>
    <div><h3>Follow</h3><a href="https://www.youtube.com/channel/UCyuourdYWz5IrDkTThv5w_A">YouTube</a><a href="https://www.facebook.com/Ganeshtempleofatlanta">Facebook</a><a href="https://www.instagram.com/kashivishwnathganeshtemple/">Instagram</a></div>
   </div>
   <p class="copy">© 2027 Kashi Vishwanath Community Center of Atlanta Inc. · 501(c)(3) nonprofit · Tax ID 42-4339563</p>

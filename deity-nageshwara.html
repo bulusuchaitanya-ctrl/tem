@@ -46,17 +46,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .theme button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:600 14px Mukta;cursor:pointer}
 .theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
+.nav{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
 .brand img{width:46px;height:46px}
 .brand b{font:400 17px/1.15 Marcellus,serif;letter-spacing:.06em;display:block}
 .brand small{font-size:13px;color:var(--soft)}
 .menu{display:flex;gap:2px;align-items:center}
-.menu a{white-space:nowrap;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:16px;color:var(--soft)}
+.menu a{white-space:nowrap;text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:500;font-size:16px;color:var(--soft)}
 .menu a:hover{color:var(--ink)}
 .menu .btn{margin-inline-start:8px;min-height:42px;color:#fff}
 #mt{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:600 16px Mukta}
-@media(max-width:1240px){#mt{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.menu.open{display:flex}.menu .btn{margin:6px 0 0}.brand small{display:none}}
+@media(max-width:1320px){#mt{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.menu.open{display:flex}.menu .btn{margin:6px 0 0}.brand small{display:none}}
 </style>
 <div class="top"><div class="wrap"><div class="in">
  <span class="clock" id="clock">Atlanta time</span>
@@ -71,8 +71,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <a class="brand" href="index.html#top"><img src="logo.png" width="46" height="46" alt="Shri Kashi Vishwanath Ganesh Temple logo"><span><b>SHRI KASHI VISHWANATH GANESH TEMPLE</b><small>of Atlanta · श्री काशी विश्वनाथ गणेश मंदिर</small></span></a>
   <button id="mt" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="menu" id="menu">
-   <a href="index.html#today">Darshan</a><a href="deities.html" aria-current="page" style="color:var(--ink)">Deities</a><a href="events.html">Events</a><a href="index.html#live">Live</a><a href="index.html#media">Media</a><a href="devotional.html">Panchang</a><a href="index.html#visit">Visit</a><a href="index.html#about">About</a>
-   <a class="btn g" href="index.html#give">Donate</a>
+   <a href="index.html#today">Darshan</a><a href="deities.html" aria-current="page" style="color:var(--ink)">Deities</a><a href="events.html">Events</a><a href="index.html#live">Live</a><a href="index.html#media">Media</a><a href="devotional.html">Panchang</a><a href="index.html#visit">Visit</a><a href="index.html#about">About</a><a href="pillar.html" class="pil" style="color:var(--gold);font-weight:600" title="Give monthly">Pillar of Support</a>
+   <a class="btn g" href="index.html#give" title="Give once">Donate</a>
   </div>
  </nav>
 </header>
@@ -93,7 +93,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <div class="fgrid">
    <div><div class="fb"><img src="logo.png" alt=""><b style="color:var(--ink);font:400 16px Marcellus,serif;letter-spacing:.05em">SHRI KASHI VISHWANATH GANESH TEMPLE OF ATLANTA</b></div><p style="margin:0">5725 State Bridge Rd, Suite 101<br>Johns Creek, GA 30022<br>(470) 297-8118 · (321) 310-5664</p></div>
    <div><h3>Temple</h3><a href="deities.html">Our deities</a><a href="index.html#today">Aarti schedule</a><a href="events.html">Events and festivals</a><a href="index.html#services">Pujas</a><a href="index.html#live">Live darshan</a></div>
-   <div><h3>Get involved</h3><a href="index.html#give">Donate</a><a href="index.html#visit">Volunteer</a><a href="index.html#about">About</a><a href="index.html#priest">Head Priest</a></div>
+   <div><h3>Get involved</h3><a href="index.html#give">Donate once</a><a href="pillar.html">Pillar of Support (monthly)</a><a href="index.html#visit">Volunteer</a><a href="index.html#about">About</a><a href="index.html#priest">Head Priest</a></div>
    <div><h3>Follow</h3><a href="https://www.youtube.com/channel/UCyuourdYWz5IrDkTThv5w_A">YouTube</a><a href="https://www.facebook.com/Ganeshtempleofatlanta">Facebook</a><a href="https://www.instagram.com/kashivishwnathganeshtemple/">Instagram</a></div>
   </div>
   <p class="copy">© 2027 Kashi Vishwanath Community Center of Atlanta Inc. · 501(c)(3) nonprofit · Tax ID 42-4339563</p>
