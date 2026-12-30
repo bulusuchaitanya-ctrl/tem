@@ -197,7 +197,8 @@ const fm=m=>{const h=Math.floor(m/60),mm=m%60;return `${(h+11)%12+1}:${String(mm
 const clock=()=>{const a=parts(),min=a.h*60+a.mi;$('#clock').innerHTML=`${fm(min)} <small>Atlanta · ${new Date(a.y,a.mo-1,a.d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</small>`;const c=open(a.wd).find(([x,y])=>min>=x&&min<y);$('#sdot').className=c?'dot':'dot c';$('#stext').textContent=c?`Open now · closes ${fm(c[1])}`:'Temple closed now'};
 clock();const clk=setInterval(clock,30000);
 }
-</script>
+</script><script src="pay.js"></script>
+
 <script>
 {
 const $=s=>document.querySelector(s),amt=$('#p-amt'),cat=$('#p-cat');
@@ -214,6 +215,8 @@ $('#pfm').addEventListener('submit',e=>{e.preventDefault();
  const d=$('#p-done');d.classList.add('on');
  d.innerHTML='<p><b>Thank you, '+v.fn.replace(/[<>&]/g,'')+'.</b> One last step: send your sign-up to the temple office. They will reply with a secure link to set up $'+(+v.a)+' a month by ACH or card.</p><a class="btn g" target="_blank" rel="noopener">Send My Sign-Up Email</a>';
  d.querySelector('a').href=href;
+ const P=(window.KV_PAY||{}).pillar;
+ if(P&&/^https:/.test(P)){d.innerHTML='<p><b>Thank you, '+v.fn.replace(/[<>&]/g,'')+'.</b> Set up your $'+(+v.a)+' monthly gift securely by card or bank (ACH). You can change or cancel it any time, and a tax receipt is emailed to you.</p><a class="btn g" target="_blank" rel="noopener">Set Up Monthly Giving</a> <a class="btn o" target="_blank" rel="noopener">Also Email My Details</a>';const as=d.querySelectorAll('a');as[0].href=P;as[1].href=href;}
 });
 }
 </script>
