@@ -179,6 +179,24 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
  <div class="wrap"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px"><h3 style="margin:0">Our Deities</h3><a href="deities.html" style="width:auto;color:var(--gold)">View all</a></div>
  <div class="row"><a href="deity-balaji.html"><i><img src="k-balaji.jpg" alt="" loading="lazy" style="object-position:50% 28%"></i>Balaji</a><a href="deity-shiva.html"><i><img src="k-shiva.jpg" alt="" loading="lazy" style="object-position:52% 42%"></i>Shiva</a><a href="deity-ganesh.html"><i><img src="k-ganesh.jpg" alt="" loading="lazy" style="object-position:50% 32%"></i>Ganesh</a><a href="deity-hanuman.html"><i><img src="k-hanuman2.jpg" alt="" loading="lazy" style="object-position:50% 18%"></i>Hanuman</a><a href="deity-dakshinamurti.html"><i><img src="k-dakshinamurti.jpg" alt="" loading="lazy" style="object-position:50% 28%"></i>Dakshinamurti</a><a href="deity-sai.html"><i><img src="k-sai2.jpg" alt="" loading="lazy" style="object-position:50% 22%"></i>Sai Baba</a><a href="deity-nagendra.html"><i><img src="k-naga.jpg" alt="" loading="lazy" style="object-position:50% 0"></i>Nagendra</a><a href="deity-kartikeya.html"><i><img src="k-murugan.jpg" alt="" loading="lazy" style="object-position:50% 35%"></i>Kartikeya</a><a href="deity-lalita.html"><i><img src="k-lalita3.jpg" alt="" loading="lazy" style="object-position:50% 30%"></i>Lalita Devi</a><a href="deity-navagraha.html"><i><img src="k-navagraha.jpg" alt="" loading="lazy" style="object-position:50% 45%"></i>Navagraha</a></div></div>
 </section>
+<style>
+.pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:900px;margin:0 auto}
+.pr img{width:clamp(150px,22vw,220px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--gold);padding:4px;background:var(--bg)}
+.pr blockquote{margin:0;font:400 clamp(22px,2.6vw,30px)/1.35 Marcellus,serif}
+.pr .by{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.pr .by b{display:block;font-size:18px}.pr .by span{color:var(--soft);font-size:15px}
+@media(max-width:600px){.pr{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<section class="band" id="priest" style="padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)">
+ <div class="pr">
+  <img src="priest.jpg" alt="Head Priest Sri Nitin K Pandey seated before the sacred fire, holding marigold garlands">
+  <div>
+   <span class="k">A message from our Head Priest</span>
+   <blockquote>Every puja and sacred rite is performed per Hindu Dharma by Head Priest Sri Nitin K Pandey, 50+ years of devotion.</blockquote>
+   <div class="by"><b>Sri Nitin K Pandey</b><span>Head Priest · मुख्य पुजारी</span></div>
+  </div>
+ </div>
+</section>
 
 <section class="band alt" id="today">
  <div class="wrap tgrid">
@@ -439,34 +457,23 @@ textarea{min-height:84px}
 .agrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
 .murti{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .murti img{width:100%}
+.mwrap{position:relative;padding-bottom:34px}
+.pinset{position:absolute;left:18px;bottom:0;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:var(--card,#fff);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.14);color:inherit;text-decoration:none;max-width:calc(100% - 36px)}
+.pinset img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--gold);flex:none}
+.pinset b{display:block;font:400 17px Marcellus,serif;line-height:1.2}
+.pinset small{color:var(--soft);font-size:13.5px}
+.pinset:hover{border-color:var(--gold)}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .pillars b{display:block;font:400 19px Marcellus,serif}
 .pillars span{color:var(--soft);font-size:16px}
 @media(max-width:820px){.agrid{grid-template-columns:1fr}.murti{max-width:420px}}
 @media(max-width:480px){.pillars{grid-template-columns:1fr}}
 </style>
-<style>
-.pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:900px;margin:0 auto}
-.pr img{width:clamp(150px,22vw,220px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--gold);padding:4px;background:var(--bg)}
-.pr blockquote{margin:0;font:400 clamp(22px,2.6vw,30px)/1.35 Marcellus,serif}
-.pr .by{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.pr .by b{display:block;font-size:18px}.pr .by span{color:var(--soft);font-size:15px}
-@media(max-width:600px){.pr{grid-template-columns:1fr;justify-items:center;text-align:center}}
-</style>
-<section class="band" id="priest">
- <div class="pr">
-  <img src="priest.jpg" alt="Head Priest Sri Nitin K Pandey seated before the sacred fire, holding marigold garlands">
-  <div>
-   <span class="k">A message from our Head Priest</span>
-   <blockquote>Every puja and sacred rite is performed per Hindu Dharma by Head Priest Sri Nitin K Pandey, 50+ years of devotion.</blockquote>
-   <div class="by"><b>Sri Nitin K Pandey</b><span>Head Priest · मुख्य पुजारी</span></div>
-  </div>
- </div>
-</section>
+
 
 <section class="band alt" id="about">
  <div class="wrap agrid">
-  <figure class="murti"><img src="k-shivling2.jpg" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 40%" alt="Shivling adorned with a golden five-hooded naga, rose and jasmine garlands, rudraksha malas and red, gold and blue silk under a golden arch, between brass lamps"></figure>
+  <div class="mwrap"><figure class="murti"><img src="k-shivling2.jpg" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 40%" alt="Shivling adorned with a golden five-hooded naga, rose and jasmine garlands, rudraksha malas and red, gold and blue silk under a golden arch, between brass lamps"></figure><a class="pinset" href="#priest"><img src="priest.jpg" alt="Head Priest Sri Nitin K Pandey" loading="lazy"><span><b>Sri Nitin K Pandey</b><small>Head Priest · मुख्य पुजारी</small></span></a></div>
   <div>
    <span class="k">हमारे बारे में</span>
    <h2>A Home for Kashi's Worship in Atlanta</h2>
