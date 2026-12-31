@@ -142,7 +142,7 @@ P['hanuman'] = dict(name='Shri Hanuman', short='Hanuman', dv='श्री ह�
  ],
  pujas=[('Hanuman Chalisa','Forty verses by Tulsidas, chanted together'),('Sundarkand path','Recitation from the Ramcharitmanas'),('Vada mala','Garland of vadas offered to the Lord'),('Sindoor seva','Offering of sindoor and jasmine oil'),('Tamalapaku puja','Archana with betel leaves')])
 
-P['dakshinamurti'] = dict(name='Sri Dakshinamurti', short='Dakshinamurti', dv='श्री दक्षिणामूर्ति', img=None, alt='',
+P['dakshinamurti'] = dict(name='Sri Dakshinamurti', short='Dakshinamurti', dv='श्री दक्षिणामूर्ति', img='k-dakshinamurti.jpg', alt='Black stone murti of Sri Dakshinamurti seated under the banyan tree, draped in yellow silk with a pearl mala, flowers at his feet and brass lamps on either side', pos='50% 30%',
  lead='Shiva as the supreme teacher, the Adi Guru, who faces south and teaches the highest truth through silence.',
  facts=[('Form of','Lord Shiva'),('Faces','South (dakshina)'),('Sacred day','Thursday'),('Main festivals','Guru Purnima, Vasant Panchami')],
  secs=[
@@ -212,7 +212,7 @@ def navtable():
     r=''.join(f'<tr><td><b>{a}</b><br><span class="note">{b}</span></td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td><td class="dvt" style="font-size:16px">{g}</td></tr>' for a,b,c,d,e,f,g in ROWS)
     return f'<div class="tw"><table class="kt nt"><thead><tr><th>Graha</th><th>Day</th><th>Colour</th><th>Grain</th><th>Gem</th><th>Mantra</th></tr></thead><tbody>{r}</tbody></table></div>'
 
-P['navagraha'] = dict(name='Navagraha, the nine grahas', short='Navagraha', dv='नवग्रह', img=None, alt='',
+P['navagraha'] = dict(name='Navagraha, the nine grahas', short='Navagraha', dv='नवग्रह', img='k-navagraha.jpg', alt='Black stone murtis of the Navagrahas on a raised platform, the central graha adorned with jasmine and pink flower garlands and kumkum, before a carved stone temple wall', pos='50% 45%',
  lead='Our temple has a shrine of all nine Navagrahas, the celestial powers that shape time and the course of our lives. Devotees worship them for peace, health and the easing of planetary afflictions.',
  facts=[('The nine','Surya, Chandra, Mangala, Budha, Guru, Shukra, Shani, Rahu, Ketu'),('Presiding over','Time, karma and the horoscope'),('Weekly at our temple','Saturday 7:00 PM Navagraha Abhishekam'),('Also offered here','Shani Abhishekam, Navagraha Shanti puja')],
  secs=[

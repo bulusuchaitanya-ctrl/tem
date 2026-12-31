@@ -9,13 +9,13 @@ FOOT = src[src.index('<footer>'):src.index('</footer>') + len('</footer>')]
 T0 = src[src.index('<script>\n{'):]
 TAIL = T0[:T0.index('</script>') + 9]
 
-TIERS = [('Silver', 31, '#b9bcc2', 'The First Flame', 'Every aarti begins with a single diya. Your seva keeps that first flame burning, the humble light that greets the deities at dawn and guides devotees home at dusk.'),
-         ('Gold', 51, '#d6a64a', 'The Garland of Devotion', 'Marigold, jasmine and bilva leaves offered fresh each morning. Your seva helps adorn Baba Vishwanath, Ganapati, Balaji and all the deities in flowers.'),
-         ('Platinum', 101, '#cfd4d8', 'The Sacred Abhishekam', 'Milk, honey, curd, ghee and Ganga jal poured as the Rudram is chanted. Your seva helps sustain the weekly abhishekam, including the Monday Shiva Abhishekam.'),
+TIERS = [('Silver', 31, '#b9bcc2', 'The First Flame', 'Every aarti begins with a single diya. Your seva keeps that first flame burning before every deity, the humble light that greets them at dawn and guides devotees home at dusk.'),
+         ('Gold', 51, '#d6a64a', 'The Garland of Devotion', 'Marigold, jasmine, tulsi and fresh flowers offered each morning. Your seva helps adorn every deity in the temple, so each devotee who walks in sees the divine dressed in love.'),
+         ('Platinum', 101, '#cfd4d8', 'The Sacred Abhishekam', 'Milk, honey, curd, ghee and sacred water offered as Vedic mantras are chanted. Your seva helps sustain the regular abhishekams for all the deities of our temple.'),
          ('Pearl', 151, '#efe7d6', 'The Rhythm of Daily Puja', 'Mangala Aarti before sunrise, Bhog at noon, Shayan Aarti at night. Your seva supports the priests and the daily puja of every deity, every single day.'),
          ('Sapphire', 201, '#2f4fa2', 'The Hands That Feed', 'No one leaves the Lord\'s house hungry. Your seva helps prepare annadanam, the prasad and community meals shared with every devotee.'),
-         ('Ruby', 251, '#a3162e', 'The Festival Keeper', 'Maha Shivaratri, Navratri, Ganesh Chaturthi, Diwali. Your seva helps the temple prepare the celebrations that make the whole community one family.'),
-         ('Diamond', 301, '#bfe3ee', 'The Eternal Light', 'Like the akhand jyoti that never goes out, your seva keeps the temple itself alive: the lights on, the doors open, a home for Baba Vishwanath for generations.')]
+         ('Ruby', 251, '#a3162e', 'The Festival Keeper', 'Ganesh Chaturthi, Navratri, Diwali, Ram Navami, Hanuman Jayanti, Maha Shivaratri. Your seva helps the temple celebrate the festivals that make the whole community one family.'),
+         ('Diamond', 301, '#bfe3ee', 'The Eternal Light', 'Like the akhand jyoti that never goes out, your seva keeps the temple itself alive: the lights on, the doors open, a home for all our deities for generations.')]
 SEVAS = [('Abhishekam: all deities, 1 week', 151, 'Abhishekam to every deity in the temple for one week each month'),
          ('Abhishekam: Pradosham', 55, 'Shiva abhishekam at dusk on Pradosham, twice a month'),
          ('Abhishekam: Sankatahara Chaturthi', 55, 'Ganesh abhishekam on Sankatahara Chaturthi each month'),
