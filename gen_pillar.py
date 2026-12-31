@@ -26,7 +26,7 @@ SEVAS = [('Abhishekam: all deities, 1 week', 151, 'Abhishekam to every deity in 
          ('Annadanam Seva', None, 'Prasad and meals offered to devotees')]
 
 tier_html = ''.join(
-    f'<button type="button" class="tier" data-cat="Pillar of Support: {n}" data-amt="{a}" style="--c:{c}"><i aria-hidden="true"></i><b>{n} Pillar</b><small>{t}</small><span><em>${a}</em> / year</span><p>{d}</p></button>'
+    f'<button type="button" class="tier" data-cat="Pillar of Support: {n}" data-amt="{a*12:,}" style="--c:{c}"><i aria-hidden="true"></i><b>{n} Pillar</b><small>{t}</small><span><em>${a*12:,}</em> / year</span><span class="pm">that is ${a} a month</span><p>{d}</p></button>'
     for n, a, c, t, d in TIERS)
 seva_html = ''.join(
     f'<li><div><b>{n}</b><span>{d}</span></div><button type="button" class="btn o pick" data-cat="{n}" data-amt="{a or ""}">{("$" + str(a) + " / month") if a else "Any amount"}</button></li>'
@@ -51,7 +51,7 @@ BODY = '''
 .tier[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .tier i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);border:2px solid var(--gold)}
 .tier b{font:400 21px Marcellus,serif}
-.tier small{font:italic 15px Mukta,sans-serif;color:var(--gold);margin-top:-4px}.tier p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--soft);text-align:center}.tier span{color:var(--soft);font-size:15px}.tier em{font-style:normal;font-weight:700;font-size:19px;color:var(--ink)}
+.tier small{font:italic 15px Mukta,sans-serif;color:var(--gold);margin-top:-4px}.tier p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--soft);text-align:center}.tier span{color:var(--soft);font-size:15px}.tier .pm{font-size:13px;margin-top:-6px}.tier em{font-style:normal;font-weight:700;font-size:19px;color:var(--ink)}
 .slist{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
 .slist li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .slist b{display:block;font-weight:600;font-size:17px}.slist span{color:var(--soft);font-size:15px}
@@ -93,7 +93,7 @@ BODY = '''
 <section class="band">
  <div class="wrap pgrid">
   <div>
-   <div class="which2" aria-label="Pillar of Support or Donate"><div class="on"><small>You are here · yearly</small><b>Pillar of Support</b><span>Yearly membership · seven levels $31 to $301 · by card, Apple Pay or bank · sustains daily services</span></div><a href="index.html#give"><small>One time</small><b>Donate once →</b><span>Any amount, whenever you wish · by Zelle or in person · for a seva, festival or fund</span></a></div>
+   <div class="which2" aria-label="Pillar of Support or Donate"><div class="on"><small>You are here · yearly</small><b>Pillar of Support</b><span>Yearly membership · seven levels $372 to $3,612 a year · by card, Apple Pay or bank · sustains daily services</span></div><a href="index.html#give"><small>One time</small><b>Donate once →</b><span>Any amount, whenever you wish · by Zelle or in person · for a seva, festival or fund</span></a></div>
    <span class="k">स्तम्भ सेवा · Yearly membership</span>
    <h2>Pillar of Support levels</h2>
    <p class="lead">Like the pillars that hold up a mandir, Pillar families keep the lamps lit, the daily abhishekam and aartis going, and prasad on the table, all year round. Every Pillar family is remembered by name in the sankalpam throughout the year. Choose a level to join online.</p>
