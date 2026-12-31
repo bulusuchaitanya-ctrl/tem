@@ -2,7 +2,7 @@ import re, json
 src = open('events.html').read()
 HEAD = src[:src.index('</header>') + len('</header>')]
 HEAD = HEAD.replace('<title>Temple events calendar</title>', '<title>Pillar of Support · Shri Kashi Vishwanath Ganesh Temple of Atlanta</title>')
-HEAD = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="Monthly donor programme of a Hindu temple in Atlanta: Pillar of Support tiers from Silver to Diamond, monthly abhishekam, homam and annadanam sevas, and a monthly giving sign-up form, like a temple membership or recurring donation page.">', HEAD)
+HEAD = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="Yearly membership programme of a Hindu temple in Atlanta: Pillar of Support tiers from Silver to Diamond, monthly abhishekam, homam and annadanam sevas, and an online membership sign-up, like a temple membership or recurring donation page.">', HEAD)
 HEAD = HEAD.replace(' aria-current="page" style="color:var(--ink)"', '')
 HEAD = HEAD.replace('<a href="pillar.html" class="pil">', '<a href="pillar.html" class="pil" aria-current="page">')
 FOOT = src[src.index('<footer>'):src.index('</footer>') + len('</footer>')]
@@ -26,7 +26,7 @@ SEVAS = [('Abhishekam: all deities, 1 week', 151, 'Abhishekam to every deity in 
          ('Annadanam Seva', None, 'Prasad and meals offered to devotees')]
 
 tier_html = ''.join(
-    f'<button type="button" class="tier" data-cat="Pillar of Support: {n}" data-amt="{a}" style="--c:{c}"><i aria-hidden="true"></i><b>{n} Pillar</b><small>{t}</small><span><em>${a}</em> / month</span><p>{d}</p></button>'
+    f'<button type="button" class="tier" data-cat="Pillar of Support: {n}" data-amt="{a}" style="--c:{c}"><i aria-hidden="true"></i><b>{n} Pillar</b><small>{t}</small><span><em>${a}</em> / year</span><p>{d}</p></button>'
     for n, a, c, t, d in TIERS)
 seva_html = ''.join(
     f'<li><div><b>{n}</b><span>{d}</span></div><button type="button" class="btn o pick" data-cat="{n}" data-amt="{a or ""}">{("$" + str(a) + " / month") if a else "Any amount"}</button></li>'
@@ -93,61 +93,48 @@ BODY = '''
 <section class="band">
  <div class="wrap pgrid">
   <div>
-   <div class="which2" aria-label="Pillar of Support or Donate"><div class="on"><small>You are here · monthly</small><b>Pillar of Support</b><span>Every month · fixed levels $31 to $301 · by ACH or card · sustains daily services</span></div><a href="index.html#give"><small>One time</small><b>Donate once →</b><span>Any amount, whenever you wish · by Zelle or in person · for a seva, festival or fund</span></a></div>
-   <span class="k">स्तम्भ सेवा · Monthly giving</span>
+   <div class="which2" aria-label="Pillar of Support or Donate"><div class="on"><small>You are here · yearly</small><b>Pillar of Support</b><span>Yearly membership · seven levels $31 to $301 · by card, Apple Pay or bank · sustains daily services</span></div><a href="index.html#give"><small>One time</small><b>Donate once →</b><span>Any amount, whenever you wish · by Zelle or in person · for a seva, festival or fund</span></a></div>
+   <span class="k">स्तम्भ सेवा · Yearly membership</span>
    <h2>Pillar of Support levels</h2>
-   <p class="lead">Like the pillars that hold up a mandir, monthly supporters keep the lamps lit, the daily abhishekam and aartis going, and prasad on the table. Every Pillar family is remembered by name in the monthly sankalpam. Choose a level and it is filled into the form.</p>
+   <p class="lead">Like the pillars that hold up a mandir, Pillar families keep the lamps lit, the daily abhishekam and aartis going, and prasad on the table, all year round. Every Pillar family is remembered by name in the sankalpam throughout the year. Choose a level to join online.</p>
    <div class="tiers" id="tiers">''' + tier_html + '''</div>
-   <h2 style="margin-top:48px">Monthly seva sponsorships</h2>
-   <p class="lead">Sponsor a seva every month. Your family's names and gotram are included in the sankalpam.</p>
+   <h2 style="margin-top:48px">Seva sponsorships</h2>
+   <p class="lead">Sponsor a seva for your family. Your names and gotram are included in the sankalpam. Tap a seva to book it with the temple office on WhatsApp.</p>
    <ul class="slist" id="slist">''' + seva_html + '''</ul>
-   <h2 style="margin-top:48px">Other ways to give monthly</h2>
+   <h2 style="margin-top:48px">Other ways to join</h2>
    <div class="ways">
-    <div><h3>Zelle, every month</h3><div class="zq"><img src="zelle-qr.png" width="104" height="104" alt="Zelle QR code for the temple"><p class="note" style="margin:0">Scan in your banking app and set it up as a recurring monthly payment. Zelle shows the recipient as <b>KASHI COMMUNITY</b>. Add "Pillar of Support" and your level in the memo.</p></div></div>
-    <div><h3>In person or by phone</h3><p class="note" style="margin:0">Give at the temple office, or call <a href="tel:+13213105664">(321) 310-5664</a> or <a href="tel:+14702978118">(470) 297-8118</a> and we will set up your monthly gift with you.</p></div>
+    <div><h3>By Zelle</h3><div class="zq"><img src="zelle-qr.png" width="104" height="104" alt="Zelle QR code for the temple"><p class="note" style="margin:0">Scan in your banking app and send your yearly membership amount. Zelle shows the recipient as <b>KASHI COMMUNITY</b>. Add "Pillar of Support" and your level in the memo.</p></div></div>
+    <div><h3>In person or by phone</h3><p class="note" style="margin:0">Give at the temple office, or call <a href="tel:+13213105664">(321) 310-5664</a> or <a href="tel:+14702978118">(470) 297-8118</a> and we will set up your membership with you.</p></div>
    </div>
-   <p class="note" style="margin-top:20px">Kashi Vishwanath Community Center of Atlanta Inc. is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent permitted by law. Tax ID 42-4339563. You can change, pause or cancel your monthly gift at any time.</p>
+   <p class="note" style="margin-top:20px">Kashi Vishwanath Community Center of Atlanta Inc. is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent permitted by law. Tax ID 42-4339563. Memberships renew yearly; you can change or cancel at any time.</p>
   </div>
-  <form class="pf" id="pfm" novalidate>
-   <h3>Monthly donor sign-up</h3>
-   <div class="band2">Give Monthly</div>
-   <p class="gift">Monthly gifts go further. Cancel or pause any time.</p>
-   <label>Amount *<div class="money"><span>$</span><input id="p-amt" type="number" min="1" step="1" inputmode="decimal" placeholder="0.00" required><span>USD</span></div></label>
-   <label>Sponsorship category<select id="p-cat"><option value="">Choose a level or seva</option>''' + opts + '''</select></label>
+  <aside class="pf" id="pfm">
+   <h3>Join the Pillars of Support</h3>
+   <div class="band2">Yearly Membership</div>
+   <p class="gift" id="p-sel">Choose a level to see it here.</p>
+   <a class="btn g" id="p-join" href="index.html#give" target="_blank" rel="noopener" style="display:block;text-align:center">Become a Pillar Online</a>
+   <p class="note" style="margin:0;font-size:14px">Secure checkout on Zeffy by card, Apple Pay or bank (ACH). Your tax receipt is emailed instantly. Your membership renews each year and you can cancel any time.</p>
    <hr>
-   <h3>Your information</h3>
-   <div class="two"><label>First name *<input id="p-fn" autocomplete="given-name" required></label><label>Last name *<input id="p-ln" autocomplete="family-name" required></label></div>
-   <label>Email *<input id="p-em" type="email" autocomplete="email" required></label>
-   <label>Phone number *<div class="ph"><input id="p-ph" type="tel" autocomplete="tel" required><select id="p-pt" aria-label="Phone type"><option>Mobile</option><option>Home</option><option>Work</option></select></div></label>
-   <label>Gotram (optional)<input id="p-go" placeholder="For the sankalpam"></label>
-   <p class="err" id="p-err" role="alert"></p>
-   <button class="btn g" type="submit">Become a Pillar of Support</button>
-   <p class="note" style="margin:0;font-size:14px">We never ask for card or bank details on this page. After you sign up, the temple office sends you a secure link to set up ACH or card payments.</p>
-   <div class="done" id="p-done" role="status"></div>
-  </form>
+   <h3>Prefer Zelle?</h3>
+   <p class="note" style="margin:0;font-size:14px">Send your yearly amount to <b>KASHI COMMUNITY</b> with "Pillar of Support" and your level in the memo, then WhatsApp the screenshot with your name and gotram to <a href="https://wa.me/13213105664">+1 (321) 310-5664</a>.</p>
+  </aside>
  </div>
 </section>
 '''
 JS = '''
 <script>
 {
-const $=s=>document.querySelector(s),amt=$('#p-amt'),cat=$('#p-cat');
-const choose=(c,a)=>{cat.value=c;if(a)amt.value=a;document.querySelectorAll('.tier').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===c));if(innerWidth<900)$('#pfm').scrollIntoView({behavior:'smooth',block:'start'})};
-document.querySelectorAll('.tier,.pick').forEach(b=>{b.setAttribute&&b.classList.contains('tier')&&b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>choose(b.dataset.cat,b.dataset.amt))});
-cat.addEventListener('change',()=>{const o=cat.selectedOptions[0];if(o&&o.dataset.amt)amt.value=o.dataset.amt;document.querySelectorAll('.tier').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat.value))});
-$('#pfm').addEventListener('submit',e=>{e.preventDefault();
- const v={a:amt.value.trim(),c:cat.value,fn:$('#p-fn').value.trim(),ln:$('#p-ln').value.trim(),em:$('#p-em').value.trim(),ph:$('#p-ph').value.trim(),pt:$('#p-pt').value,go:$('#p-go').value.trim()};
- const miss=[];if(!(+v.a>0))miss.push('amount');if(!v.fn)miss.push('first name');if(!v.ln)miss.push('last name');if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v.em))miss.push('a valid email');if(v.ph.replace(/\\D/g,'').length<7)miss.push('phone number');
- if(miss.length){$('#p-err').textContent='Please add your '+miss.join(', ')+'.';return}
- $('#p-err').textContent='';
- const body=`Pillar of Support sign-up\\n\\nAmount: $${v.a} per month\\nCategory: ${v.c||'General'}\\nName: ${v.fn} ${v.ln}\\nEmail: ${v.em}\\nPhone: ${v.ph} (${v.pt})\\nGotram: ${v.go||'-'}\\n\\nPlease send me the secure link to set up my monthly ACH or card payment.`;
- const href='mailto:skvgtausa@gmail.com?subject='+encodeURIComponent('Pillar of Support sign-up: '+v.fn+' '+v.ln)+'&body='+encodeURIComponent(body);
- const d=$('#p-done');d.classList.add('on');
- d.innerHTML='<p><b>Thank you, '+v.fn.replace(/[<>&]/g,'')+'.</b> Two steps to start your $'+(+v.a)+' monthly support:</p><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:10px 0"><img src="zelle-qr.png" width="110" height="110" alt="Temple Zelle QR code" style="border-radius:8px;background:#fff;padding:5px;border:1px solid var(--line)"><ol style="margin:0;padding-inline-start:18px;flex:1;min-width:200px"><li>In your banking app, scan the QR code (Zelle shows <b>KASHI COMMUNITY</b>) and choose <b>Repeat monthly</b> (or Recurring) for $'+(+v.a)+'.</li><li>Send your sign-up to the temple office so your family is included in the sankalpam.</li></ol></div><a class="btn g" target="_blank" rel="noopener">Send My Sign-Up Email</a><p class="note" style="margin:10px 0 0">Card and bank (ACH) monthly giving online is coming soon.</p>';
- d.querySelector('a').href=href;
- const P=(window.KV_PAY||{}).pillar;
- if(P&&/^https:/.test(P)){d.innerHTML='<p><b>Thank you, '+v.fn.replace(/[<>&]/g,'')+'.</b> Set up your $'+(+v.a)+' monthly gift securely by card or bank (ACH). You can change or cancel it any time, and a tax receipt is emailed to you.</p><a class="btn g" target="_blank" rel="noopener">Set Up Monthly Giving</a> <a class="btn o" target="_blank" rel="noopener">Also email my details</a>';const as=d.querySelectorAll('a');as[0].href=P;as[1].href=href;}
-});
+const $=s=>document.querySelector(s),P=(window.KV_PAY||{}).pillar,ok=P&&/^https:/.test(P);
+const join=$('#p-join');if(ok)join.href=P;else{join.href='https://wa.me/13213105664?text='+encodeURIComponent('Namaste, I would like to become a Pillar of Support. Name:  Gotram:  Level: ');join.textContent='Join on WhatsApp';}
+document.querySelectorAll('.tier').forEach(t=>{t.setAttribute('aria-pressed','false');t.addEventListener('click',()=>{
+ document.querySelectorAll('.tier').forEach(x=>x.setAttribute('aria-pressed',x===t));
+ const n=t.querySelector('b').textContent,a=t.dataset.amt,sub=t.querySelector('small').textContent;
+ $('#p-sel').innerHTML='';const b=document.createElement('b');b.textContent=n+' · $'+a+' / year';const br=document.createElement('br');const i=document.createElement('i');i.textContent=sub;$('#p-sel').append(b,br,i);
+ join.textContent='Become a '+n+' Online';
+ if(ok)window.open(P,'_blank','noopener');
+ if(innerWidth<900)$('#pfm').scrollIntoView({behavior:'smooth',block:'start'});
+});});
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{window.open('https://wa.me/13213105664?text='+encodeURIComponent('Namaste, I would like to sponsor: '+b.dataset.cat+'. Name:  Gotram: '),'_blank','noopener');}));
 }
 </script>
 '''

@@ -10,8 +10,8 @@ const CRISIS=/(suicid|kill myself|end my life|self.?harm|hurt myself|want to die
 const TEMPLE=[
  [/(timing|open|close|hours|aarti time|when.*(open|temple))/i,'Today\'s aarti and darshan times are on the home page.','index.html#today'],
  [/(book|puja|pooja|archana|abhishek|seva)/i,'You can book a puja or seva online, and the temple will confirm by email.','index.html#services'],
- [/(donat|zelle|give|contribut)/i,'Thank you for wishing to give. One-time gifts are on the Donate section; monthly support is the Pillar of Support.','index.html#give'],
- [/(pillar|monthly)/i,'The Pillar of Support lets you give monthly to sustain daily worship.','pillar.html'],
+ [/(donat|zelle|give|contribut)/i,'Thank you for wishing to give. One-time gifts are on the Donate section; yearly membership is the Pillar of Support.','index.html#give'],
+ [/(pillar|monthly|yearly|membership)/i,'The Pillar of Support is a yearly membership that sustains daily worship.','pillar.html'],
  [/(event|festival|calendar|navodaya)/i,'All festivals and events for 2027 are on the Events page.','events.html'],
  [/(shloka|stotra|chant|mantra|chalisa)/i,'Shlokas and stotras for every deity are on the Shlokas page.','shlokas.html'],
  [/(address|where is|location|direction|parking)/i,'The temple is at 5725 State Bridge Rd, Suite 101, Johns Creek, GA 30022.','index.html#visit']
