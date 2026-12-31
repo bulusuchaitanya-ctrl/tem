@@ -8,3 +8,4 @@ python3 gen_shlokas.py >/dev/null
 python3 gen_shloka_reader.py >/dev/null
 python3 titlecase.py
 python3 gen_gita_chat.py
+python3 seo.py
