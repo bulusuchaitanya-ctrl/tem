@@ -99,7 +99,7 @@ BODY = '''
    <p class="lead">Like the pillars that hold up a mandir, Pillar families keep the lamps lit, the daily abhishekam and aartis going, and prasad on the table, all year round. Every Pillar family is remembered by name in the sankalpam throughout the year. Choose a level to join online.</p>
    <div class="tiers" id="tiers">''' + tier_html + '''</div>
    <h2 style="margin-top:48px">Seva sponsorships</h2>
-   <p class="lead">Sponsor a seva for your family. Your names and gotram are included in the sankalpam. Tap a seva to book it with the temple office on WhatsApp.</p>
+   <p class="lead">Sponsor a seva for your family. Your names and gotram are included in the sankalpam. Tap a seva to book it online.</p>
    <ul class="slist" id="slist">''' + seva_html + '''</ul>
    <h2 style="margin-top:48px">Other ways to join</h2>
    <div class="ways">
@@ -134,7 +134,7 @@ document.querySelectorAll('.tier').forEach(t=>{t.setAttribute('aria-pressed','fa
  if(ok)window.open(P,'_blank','noopener');
  if(innerWidth<900)$('#pfm').scrollIntoView({behavior:'smooth',block:'start'});
 });});
-document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{window.open('https://wa.me/13213105664?text='+encodeURIComponent('Namaste, I would like to sponsor: '+b.dataset.cat+'. Name:  Gotram: '),'_blank','noopener');}));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{location.href='book.html?for='+encodeURIComponent(b.dataset.cat);}));
 }
 </script>
 '''

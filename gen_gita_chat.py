@@ -20,7 +20,7 @@ const KEYS=V.map(v=>new Set(v.k.map(stem)));
 const CRISIS=/(suicid|kill myself|end my life|self.?harm|hurt myself|want to die|no reason to live)/i;
 const TEMPLE=[
  [/(timing|open|close|hours|aarti time|when.*(open|temple))/i,'Today\'s aarti and darshan times are on the home page.','index.html#today'],
- [/(book|puja|pooja|archana|abhishek|seva)/i,'You can book a puja or seva online, and the temple will confirm by email.','index.html#services'],
+ [/(book|puja|pooja|archana|abhishek|seva)/i,'You can book a puja, archana or seva online in three steps, and the temple office confirms the time with you.','book.html'],
  [/(donat|zelle|give|contribut)/i,'Thank you for wishing to give. One-time gifts are on the Donate section; yearly membership is the Pillar of Support.','index.html#give'],
  [/(pillar|monthly|yearly|membership)/i,'The Pillar of Support is a yearly membership that sustains daily worship.','pillar.html'],
  [/(event|festival|calendar|navodaya)/i,'All festivals and events for 2027 are on the Events page.','events.html'],

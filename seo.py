@@ -45,6 +45,9 @@ PAGES = {
  'pillar.html': (f'Pillar of Support Yearly Membership | {SHORT}',
    'Become a Pillar of Support: yearly temple membership from $372 a year. Sustain daily worship, abhishekam, annadanam and festivals at our Johns Creek Hindu temple.',
    'temple membership Atlanta, donate Hindu temple Atlanta, temple seva sponsorship, ' + CORE_KW),
+ 'book.html': (f'Book a Puja or Archana Online | {SHORT}',
+   'Book an archana, puja, homam or seva sponsorship online at our Johns Creek Hindu temple in three steps. The temple office confirms the time with you.',
+   'book puja Atlanta, archana booking Atlanta, Hindu priest Atlanta, home puja Atlanta, Rudrabhishek Atlanta, ' + CORE_KW),
  'shlokas.html': (f'Shlokas and Stotras with Meaning | {SHORT}',
    'Hindu shlokas, stotras and chalisas with Devanagari text, transliteration and meaning: Lingashtakam, Hanuman Chalisa, Ganesha Pancharatnam, Navagraha Stotram and more.',
    'shlokas with meaning, Hanuman Chalisa lyrics meaning, Lingashtakam meaning, Shiva stotram, Ganesha shloka, Navagraha stotram, Sanskrit prayers'),
@@ -57,11 +60,11 @@ for k, (n, t, kw) in DEITY.items():
         f'Learn about {n} at Shri Kashi Vishwanath Ganesh Temple of Atlanta in Johns Creek: story, meaning, festivals, pujas, mantras and shlokas.',
         kw + ', ' + CORE_KW)
 
-OG_IMG = {'index.html': 'kashi-dham.jpg', 'events.html': 'navodaya.jpg', 'pillar.html': 'k-shivling2.jpg'}
+OG_IMG = {'index.html': 'kashi-dham.jpg', 'events.html': 'k-trinity.jpg', 'pillar.html': 'k-shivling2.jpg'}
 DEITY_IMG = {'shiva': 'k-shiva.jpg', 'ganesh': 'k-ganesh.jpg', 'balaji': 'k-balaji.jpg', 'hanuman': 'k-hanuman2.jpg',
              'dakshinamurti': 'k-dakshinamurti.jpg', 'sai': 'k-sai2.jpg', 'nagendra': 'k-naga.jpg', 'kartikeya': 'k-murugan.jpg',
              'lalita': 'k-lalita3.jpg', 'navagraha': 'k-navagraha.jpg'}
-CRUMB = {'deities.html': 'Our Deities', 'events.html': 'Events', 'devotional.html': 'Panchang', 'pillar.html': 'Pillar of Support',
+CRUMB = {'deities.html': 'Our Deities', 'events.html': 'Events', 'devotional.html': 'Panchang', 'pillar.html': 'Pillar of Support', 'book.html': 'Book a Puja',
          'shlokas.html': 'Shlokas', 'shloka.html': 'Read a Shloka'}
 
 def temple():
@@ -129,7 +132,7 @@ for f in sorted(glob.glob('*.html')):
     open(f, 'w').write(s)
 
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /scripts/\nDisallow: /backend/\n\nSitemap: {BASE}sitemap.xml\n')
-pri = {'index.html': '1.0', 'events.html': '0.9', 'deities.html': '0.8', 'devotional.html': '0.8', 'pillar.html': '0.8', 'shlokas.html': '0.7'}
+pri = {'index.html': '1.0', 'events.html': '0.9', 'deities.html': '0.8', 'devotional.html': '0.8', 'pillar.html': '0.8', 'book.html': '0.8', 'shlokas.html': '0.7'}
 urls = ''.join(f'  <url><loc>{BASE if f == "index.html" else BASE + f}</loc><lastmod>{TODAY}</lastmod><priority>{pri.get(f, "0.6")}</priority></url>\n'
                for f in sorted(PAGES, key=lambda x: (x != 'index.html', x)) if f != 'shloka.html')
 open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

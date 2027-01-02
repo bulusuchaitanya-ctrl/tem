@@ -17,6 +17,5 @@ document.addEventListener('DOMContentLoaded', function () {
     s.textContent = 'Card, Apple Pay or bank · tax receipt emailed instantly';
     p.appendChild(a); p.appendChild(s); after.insertAdjacentElement('afterend', p);
   }
-  btn(P.donate, 'Donate Online Now', document.querySelector('#give .lead'));
   if (document.querySelector('.which2')) btn(P.pillar, 'Become a Pillar Online', document.querySelector('#tiers') && document.querySelector('#tiers').previousElementSibling);
 });

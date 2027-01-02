@@ -247,7 +247,7 @@ def page(key):
         body += f'<section class="band{" alt" if j % 2 == 0 else ""}" id="{sid}"><div class="wrap"><h2>{title}</h2><div class="{"" if wide else "prose"}">{content}</div></div></section>\n'
     pl = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in d['pujas'])
     body += f'''<section class="band{" alt" if len(d["secs"]) % 2 == 0 else ""}" id="pujas"><div class="wrap"><span class="k">पूजा एवं सेवा</span><h2>Pujas at our temple</h2><ul class="pl2">{pl}</ul>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="index.html#services">Request a puja</a><a class="btn o" href="index.html#give">Sponsor a seva</a><a class="btn o" href="events.html">See festivals</a></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="book.html">Request a puja</a><a class="btn o" href="index.html#give">Sponsor a seva</a><a class="btn o" href="events.html">See festivals</a></div>
 <p class="note" style="margin-top:14px">Pujas follow common practice; please confirm availability and timings with the temple.</p></div></section>
 <section class="band"><div class="wrap pn"><a href="deity-{prv}.html">← Previous<b>{P[prv]["short"]}</b></a><a href="deity-{nxt}.html" style="text-align:end">Next →<b>{P[nxt]["short"]}</b></a></div></section>
 '''
@@ -281,7 +281,7 @@ s = open('deities.html').read()
 for k in ORDER:
     pat = f'id="{k}">'
     a = s.index(pat)
-    b = re.compile(r'<a class="btn" href="index.html#services">Request a [Pp]uja</a>').search(s, a).start()
+    b = re.compile(r'<a class="btn" href="book.html">Request a [Pp]uja</a>').search(s, a).start()
     if f'deity-{k}.html' not in s[a:b + 200]:
         s = s[:b] + f'<a class="btn g" href="deity-{k}.html">Learn more about {P[k]["short"]}</a>' + s[b:]
 if 'Each has a full learning page' not in s:
