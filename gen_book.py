@@ -51,6 +51,8 @@ BODY = '''
 .slh{margin:18px 0 8px;font-size:15px;color:var(--soft)}.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .sl{font:600 17px Mukta;min-height:52px;border-radius:10px;border:1px solid var(--gold);background:var(--bg);color:var(--ink);cursor:pointer}.sl:hover{background:var(--goldbg)}
 .sl[disabled]{border-color:var(--line);color:var(--soft);text-decoration:line-through;cursor:not-allowed;background:transparent}
+.nx{display:none;margin:0 0 16px}.nx p{margin:0 0 8px;font-size:15px;color:var(--soft)}.nx div{display:flex;flex-wrap:wrap;gap:8px}
+.nxb{font:600 16px Mukta;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--goldbg);color:var(--ink);cursor:pointer}
 .avn{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .opt{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:14px;font-size:15px;color:var(--soft)}
 .opt select,.opt input{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
@@ -72,7 +74,7 @@ details.xtra{margin-top:10px;font-size:15px;color:var(--soft)}details.xtra summa
   <div class="bs" id="s1"><span class="bn">1</span><h2>Choose a Pooja <button type="button" data-edit="1">Change</button></h2><p class="pick" id="p1"></p>
    <div class="body"><div class="pg" id="pg">__OPTS__</div><button type="button" class="mbtn" id="more">See all poojas and sevas</button></div></div>
   <div class="bs off" id="s2"><span class="bn">2</span><h2><span id="s2t">Choose a Day and Time</span> <button type="button" data-edit="2">Change</button></h2><p class="pick" id="p2"></p>
-   <div class="body"><div class="dg" id="dg"></div>
+   <div class="body"><div class="nx" id="nx"></div><div class="dg" id="dg"></div>
     <div id="slotw"><p class="slh" id="slh"></p><div class="sg" id="sg"></div></div>
     <p class="avn" id="avn"></p>
     <div class="opt"><label style="display:flex;gap:8px;align-items:center">Where <select id="b-where"><option>At the temple</option><option>At my home</option></select></label>
@@ -104,6 +106,10 @@ const t12=h=>{const[H,M]=h.split(':').map(Number);return`${H%12||12}:${String(M)
 const loadAv=async()=>{if(avTried)return;avTried=true;try{if(!API)throw 0;const r=await fetch(API+'?action=availability');const j=await r.json();if(j&&j.days)AV=j}catch(_){AV=null}};
 const dayInfo=d=>{const slots=(AV&&AV.slots)||SLOTS_DEFAULT;if(!AV){return{closed:false,slots:slots.map(h=>({h,open:!(d===ymd(new Date())&&+h.slice(0,2)<=new Date().getHours()+1)}))}}
  const x=AV.days[d]||{};if(x.closed)return{closed:true,slots:[]};return{closed:false,slots:slots.map(h=>({h,open:x[h]!=='full'}))}};
+const nextOpen=(n=4)=>{const t=new Date(),out=[];for(let i=0;i<14&&out.length<n;i++){const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),d=ymd(x),inf=dayInfo(d);if(inf.closed)continue;for(const s of inf.slots){if(s.open){out.push([d,s.h]);if(out.length>=n)break}}}return out};
+const short=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const drawNext=(label)=>{const nx=$('#nx'),L=needSlot()?nextOpen():[];if(!L.length){nx.style.display='none';return}
+ nx.style.display='block';nx.innerHTML=`<p>${label||'Next available times'}</p><div>${L.map(([d,h])=>`<button type="button" class="nxb" data-d="${d}" data-h="${h}">${short(d)} · ${t12(h)}</button>`).join('')}</div>`};
 const needSlot=()=>{const b=[...document.querySelectorAll('.pc')].find(x=>x.dataset.p===st.p);return !b||b.dataset.s==='1'};
 const drawDays=()=>{const t=new Date(),out=[];let first='';for(let i=0;i<14;i++){const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),d=ymd(x);
  const inf=dayInfo(d),open=inf.slots.filter(s=>s.open).length,full=needSlot()?(inf.closed||!open):!!inf.closed;if(!full&&!first)first=d;
@@ -112,6 +118,7 @@ const drawDays=()=>{const t=new Date(),out=[];let first='';for(let i=0;i<14;i++)
  $('#dg').innerHTML=out.join('');$('#s2t').textContent=needSlot()?'Choose a Day and Time':'Choose a Day';
  $('#slotw').style.display=needSlot()?'block':'none';
  $('#avn').textContent=AV?`Live availability${AV.updated?' · updated '+new Date(AV.updated).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''}. Booked times are crossed out.`:'Pandit ji confirms the exact time with you by phone.';
+ drawNext();
  if(needSlot())showSlots(selDay&&!document.querySelector(`.dc[data-d="${selDay}"].full`)?selDay:first)};
 const showSlots=d=>{selDay=d;document.querySelectorAll('.dc').forEach(b=>b.classList.toggle('on',b.dataset.d===d));if(!d){$('#slh').textContent='No open times in the next two weeks. Please call the temple.';$('#sg').innerHTML='';return}
  const inf=dayInfo(d);$('#slh').textContent='Open times on '+nice(d);
@@ -121,6 +128,7 @@ $('#pg').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)choos
 $('#more').addEventListener('click',e=>{$('#pg').classList.add('all');e.currentTarget.remove()});
 const pick=(d,h)=>{st.d=d;st.h=h||'';$('#p2').textContent=nice(d)+(h?' · '+t12(h):'')+' · '+$('#b-where').value;step(3)};
 $('#dg').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b||b.disabled)return;if(needSlot())showSlots(b.dataset.d);else pick(b.dataset.d)});
+$('#nx').addEventListener('click',e=>{const b=e.target.closest('.nxb');if(b){selDay=b.dataset.d;pick(b.dataset.d,b.dataset.h)}});
 $('#sg').addEventListener('click',e=>{const b=e.target.closest('.sl');if(b&&!b.disabled)pick(selDay,b.dataset.h)});
 $('#share').addEventListener('click',async()=>{const u=location.origin&&location.origin!=='null'?location.origin+location.pathname:'https://skvgtausa.org/book.html',t='Book a pooja at Shri Kashi Vishwanath Ganesh Temple of Atlanta';
  try{if(navigator.share){await navigator.share({title:t,url:u});return}await navigator.clipboard.writeText(u);$('#share').textContent='Link copied'}catch(_){window.open('https://wa.me/?text='+encodeURIComponent(t+': '+u),'_blank','noopener')}});
@@ -136,11 +144,15 @@ $('#bform').addEventListener('submit',async e=>{e.preventDefault();
  try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},me,{name:v.name,phone:v.phone,email:v.email||me.email||'',gotra:v.gotra})))}catch(_){}
  const btn=$('#b-send');btn.disabled=true;btn.textContent='Sending…';let ref='';
  try{if(!API)throw 0;const r=await fetch(API,{method:'POST',body:JSON.stringify(v)});const j=await r.json();
-  if(j.error==='taken'){btn.disabled=false;btn.textContent='Confirm Booking';avTried=false;await loadAv();step(2);drawDays();msg('Sorry, that time was just booked by someone else. Please choose another time.');return}
+  if(j.error==='taken'){btn.disabled=false;btn.textContent='Confirm Booking';avTried=false;await loadAv();step(2);drawDays();drawNext('That time was just booked. These times are still open:');return}
   if(!j.ok)throw 0;ref=j.ref||''}
  catch(_){btn.disabled=false;btn.textContent='Confirm Booking';
-  const body=`Booking request\\n\\n${v.what}\\n${nice(v.date)}\\n${v.where}\\nName: ${v.name}\\nPhone: ${v.phone}\\nEmail: ${v.email||'-'}\\nGotram: ${v.gotra||'-'}`;
-  msg('We could not reach the booking system just now. <a class="btn g" style="margin-top:10px" href="mailto:'+OFFICE+'?subject='+encodeURIComponent('Booking: '+v.what+' on '+v.date)+'&body='+encodeURIComponent(body)+'">Send the booking by email instead</a>');return}
+  const pad=n=>String(n).padStart(2,'0'),D8=v.date.replace(/-/g,'');let dates;
+  if(v.time){const s=new Date(v.date+'T'+v.time),e2=new Date(s.getTime()+90*60000),f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;dates=f(s)+'/'+f(e2)}
+  else{const nx=new Date(v.date+'T12:00');nx.setDate(nx.getDate()+1);dates=D8+'/'+`${nx.getFullYear()}${pad(nx.getMonth()+1)}${pad(nx.getDate())}`}
+  const det=`${v.what}\nName: ${v.name}\nPhone: ${v.phone}\nEmail: ${v.email||'-'}\nGotram: ${v.gotra||'-'}\nWhere: ${v.where}`;
+  const gc='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🪔 '+v.what+' · '+v.name+' · '+v.phone)+'&dates='+dates+'&ctz=America/New_York&details='+encodeURIComponent(det)+'&location='+encodeURIComponent(v.where==='At the temple'?'5725 State Bridge Rd, Suite 101, Johns Creek, GA 30022':'Devotee home')+'&add='+encodeURIComponent(OFFICE);
+  msg('We could not reach the booking system just now. Tap below to put the booking on the temple calendar instead: Google Calendar opens with the temple invited, then tap <b>Save</b>.<br><a class="btn g" style="margin-top:10px" target="_blank" rel="noopener" href="'+gc+'">Add to Temple Calendar</a> <a class="btn o" style="margin-top:10px" href="mailto:'+OFFICE+'?subject='+encodeURIComponent('Booking: '+v.what+' on '+v.date)+'&body='+encodeURIComponent(det)+'">Or email it</a>');return}
  $('#bform').style.display='none';const D=$('#b-done');D.style.display='block';
  $('#b-ref').textContent=ref?'Booking '+ref:'';$('#b-sum').textContent=`${v.what} · ${nice(v.date)}${v.time?' · '+t12(v.time):''} · ${v.where}`;D.scrollIntoView({behavior:'smooth',block:'center'});
 });
